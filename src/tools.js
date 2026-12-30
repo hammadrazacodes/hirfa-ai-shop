@@ -3,19 +3,22 @@
 
 import { CATEGORIES, searchProducts } from './products.js';
 
+// Some models write a number as text, such as "5000", and their provider refuses the call when the schema allows
+// numbers alone. The schema therefore takes both, and `readNumber` turns the text into a number.
+const rupees = (description) => ({ type: ['number', 'string'], description });
+
 const DEFINITIONS = [
   {
     name: 'search_products',
     description: 'Search the shop. Every argument is optional, and with none it lists the whole catalog. '
-      + 'Prices are in Pakistani rupees.',
+      + 'Prices are in Pakistani rupees, and a product with a stock of 0 is sold out.',
     inputSchema: {
       type: 'object',
       properties: {
         query: { type: 'string', description: 'A few key words in English or Roman Urdu, such as "warm shawl".' },
         category: { type: 'string', enum: CATEGORIES },
-        minPrice: { type: 'number', minimum: 0 },
-        maxPrice: { type: 'number', minimum: 0 },
-        inStockOnly: { type: 'boolean' },
+        minPrice: rupees('The lowest price in rupees, digits only, such as 1000.'),
+        maxPrice: rupees('The highest price in rupees, digits only, such as 5000.'),
       },
     },
     annotations: { readOnlyHint: true },
@@ -33,7 +36,7 @@ const DEFINITIONS = [
       type: 'object',
       properties: {
         productId: { type: 'string' },
-        quantity: { type: 'integer', minimum: 1, description: '1 when left out.' },
+        quantity: { type: ['integer', 'string'], description: 'A whole number, 1 when left out.' },
       },
       required: ['productId'],
     },
@@ -47,12 +50,11 @@ const DEFINITIONS = [
   },
 ];
 
-// A model may send a number as text, such as "5000".
 function readNumber(value, name) {
-  if (value === undefined || value === null) {
+  if (value === undefined || value === null || value === '') {
     return undefined;
   }
-  const number = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
+  const number = typeof value === 'string' && value.trim() !== '' ? Number(value.replaceAll(',', '')) : value;
   if (typeof number !== 'number' || !Number.isFinite(number) || number < 0) {
     throw new Error(`${name} must be a number of 0 or more, or left out.`);
   }
@@ -60,7 +62,7 @@ function readNumber(value, name) {
 }
 
 function readCategory(value) {
-  if (value === undefined || value === null) {
+  if (value === undefined || value === null || value === '') {
     return undefined;
   }
   if (!CATEGORIES.includes(value)) {
@@ -75,7 +77,6 @@ function search(args) {
     category: readCategory(args.category),
     minPrice: readNumber(args.minPrice, 'minPrice'),
     maxPrice: readNumber(args.maxPrice, 'maxPrice'),
-    inStockOnly: args.inStockOnly === true,
   });
   return { products: products.map(({ keywords, ...product }) => product) };
 }

@@ -62,6 +62,16 @@ test('the assistant and the page share one cart', async () => {
   assert.equal(JSON.parse(await tools.callTool('view_cart')).count, 0);
 });
 
+test('a price written as text works, and the schema allows it', async () => {
+  const tools = createTools(createCart());
+  const [search] = await tools.listTools();
+  assert.ok(search.inputSchema.properties.maxPrice.type.includes('string'));
+  for (const maxPrice of [2000, '2000', '2,000']) {
+    const { products } = JSON.parse(await tools.callTool('search_products', { maxPrice }));
+    assert.deepEqual(ids(products), ['sindhi-topi', 'blue-pottery-bowl', 'glass-bangles']);
+  }
+});
+
 test('the tools refuse arguments outside their schema', async () => {
   const tools = createTools(createCart());
   await assert.rejects(tools.callTool('search_products', { maxPrice: 'cheap' }), /maxPrice/);
