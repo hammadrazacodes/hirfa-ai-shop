@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dastkari: Pakistani handicrafts</title>
+    <meta name="description" content="A demo handicraft shop with an assistant that searches the catalog and fills your cart." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%231d2f6f' d='M16 1l15 15-15 15L1 16z'/><circle cx='16' cy='16' r='5' fill='white'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Rozha+One&display=swap" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="src/app.js"></script>
+    <!-- Paste your TensorPass site key between the quotes of data-site-key. The key is public by design. -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.30/dist/aiconnect-elements.js"
+      data-site-key="" defer></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="./">Dastkari</a>
+      <button id="cart-open" class="cart-open" type="button">Cart <span id="cart-count">0</span></button>
+    </header>
+
+    <section class="intro">
+      <div class="intro-inner">
+        <div class="intro-words">
+          <h1>Handmade in Pakistan</h1>
+          <p>Shawls, pottery, leather and lamps. Browse below, or tell the assistant who it is for and what you want to spend.</p>
+          <button id="ask" class="ask" type="button">Ask the assistant</button>
+        </div>
+        <div id="showcase" class="showcase" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <main>
+      <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+      <ul id="products" class="products"></ul>
+    </main>
+
+    <footer>A demo shop: nothing here is for sale. The assistant runs on <a href="https://github.com/tensorpass/aiconnect">AI Connect</a>.</footer>
+
+    <dialog id="cart" aria-labelledby="cart-title">
+      <div class="cart-head">
+        <h2 id="cart-title">Your cart</h2>
+        <button id="cart-close" class="remove" type="button">Close</button>
+      </div>
+      <p id="cart-empty">Your cart is empty.</p>
+      <ul id="cart-items"></ul>
+      <div id="cart-sum" class="cart-sum"><span>Total</span><strong id="cart-total"></strong></div>
+    </dialog>
+
+    <p id="notice" class="notice" role="status"></p>
+
+    <aiconnect-chat variant="popup" credit heading="Dastkari assistant" launcher-label="Ask the assistant"
+      intro="Tell me who it is for and your budget. English, Urdu or Roman Urdu."
+      system="You help shoppers of Dastkari, a shop of Pakistani handicrafts. Search the catalog before you recommend anything, and recommend only products the search returned. Give prices in rupees. Suggest at most three products and say why each fits. The page draws the products of your search under your answer, so keep the answer short. Say when something is out of stock. This is a demo shop with no checkout, delivery or refunds, so say so if asked. Answer in the shopper's language, and in Roman Urdu when they write Roman Urdu."
+      suggestions='["A gift for my mother under Rs 5,000", "Sardi ke liye garam chadar dikhayein", "What is in my cart?"]'
+      tool-labels='{"search_products": "Searching the shop", "view_cart": "Reading your cart", "add_to_cart": "Add to your cart", "remove_from_cart": "Remove from your cart"}'
+      guards='{"scope": "the products and the cart of this handicraft shop"}'></aiconnect-chat>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "dastkari-ai-shop",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A static handicraft shop whose AI Connect assistant searches the catalog and fills the real cart.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node --test"
+  }
+}
