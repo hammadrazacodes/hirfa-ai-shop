@@ -1,33 +1,33 @@
 // A small drawing for each product, so the shop ships no photo it has no right to. The markup is constant.
 
+const at = (xs, draw) => xs.map(draw).join('');
+
 const DRAWINGS = {
-  'ajrak-shawl': ['#e6ecf7', `<path d="M42 34h116v84H42z" fill="#8f1d2c"/><path d="M52 44h96v64H52z" fill="#1d2f6f"/>
-    <g fill="#fff">${[70, 100, 130].flatMap((x) => [60, 92].map((y) => `<circle cx="${x}" cy="${y}" r="8"/>`)).join('')}</g>
-    <g fill="#8f1d2c">${[70, 100, 130].flatMap((x) => [60, 92].map((y) => `<circle cx="${x}" cy="${y}" r="4"/>`)).join('')}</g>
-    <path d="M46 118v12m12-12v12m12-12v12m12-12v12m12-12v12m12-12v12m12-12v12m12-12v12m12-12v12" stroke="#8f1d2c" stroke-width="3"/>`],
-  'swati-wool-shawl': ['#f1eaf3', `<path d="M36 40h128v72H36z" fill="#4b2a56"/><path d="M48 40h18v72H48zm86 0h18v72h-18z" fill="#d9a21b"/>
-    <path d="m57 44 7 8-7 8-7-8zm0 24 7 8-7 8-7-8zm0 24 7 8-7 8-7-8zm86-48 7 8-7 8-7-8zm0 24 7 8-7 8-7-8zm0 24 7 8-7 8-7-8z" fill="#8f1d2c"/>
-    <path d="M36 44H24m12 11H24m12 11H24m12 11H24m12 11H24m12 11H24m12 9H24M164 44h12m-12 11h12m-12 11h12m-12 11h12m-12 11h12m-12 11h12m-12 9h12" stroke="#4b2a56" stroke-width="3"/>`],
-  'sindhi-topi': ['#fbeceb', `<path d="M50 72c0-46 100-46 100 0z" fill="#b3263a"/><path d="M42 70h48l10-20 10 20h48v36H42z" fill="#8f1d2c"/>
-    <g fill="#fff"><circle cx="58" cy="88" r="6"/><circle cx="79" cy="88" r="6"/><circle cx="100" cy="82" r="8"/><circle cx="121" cy="88" r="6"/><circle cx="142" cy="88" r="6"/></g>`],
-  'blue-pottery-vase': ['#e2f0f5', `<path d="M86 24h28v16c0 12 28 22 28 50 0 26-16 44-42 44s-42-18-42-44c0-28 28-38 28-50z" fill="#fff"/>
-    <path d="M84 24h32v9H84zM60 102h80l-4 10H64z" fill="#1d4fa3"/><g fill="#1d4fa3"><circle cx="100" cy="66" r="8"/><circle cx="100" cy="90" r="8"/><circle cx="88" cy="78" r="8"/><circle cx="112" cy="78" r="8"/></g><circle cx="100" cy="78" r="6" fill="#17a2a8"/>`],
-  'blue-pottery-bowl': ['#e2f0f5', `<path d="M40 64h120c0 38-26 58-60 58S40 102 40 64z" fill="#fff"/><ellipse cx="100" cy="64" rx="60" ry="14" fill="#1d4fa3"/>
-    <ellipse cx="100" cy="66" rx="48" ry="9" fill="#17a2a8"/><path d="m56 90 11-9 11 9 11-9 11 9 11-9 11 9 11-9 11 9" fill="none" stroke="#1d4fa3" stroke-width="4"/><path d="M80 120h40v9H80z" fill="#1d4fa3"/>`],
-  'carved-box': ['#f3ece4', `<path d="M44 74h112v52H44z" fill="#6f3f1f"/><path d="M52 40h96l8 34H44z" fill="#8a5229"/><path d="M58 84h84v32H58z" fill="none" stroke="#c98d52" stroke-width="3"/>
-    <path d="m100 86 14 14-14 14-14-14zm-28 5 9 9-9 9-9-9zm56 0 9 9-9 9-9-9z" fill="#c98d52"/><circle cx="100" cy="74" r="6" fill="#d9a21b"/>`],
-  'walnut-tray': ['#f3ece4', `<rect x="32" y="48" width="136" height="68" rx="16" fill="#5a3319"/><rect x="46" y="60" width="108" height="44" rx="8" fill="#7d4a26"/>
-    <path d="M52 72q48-12 96 0M52 84q48-12 96 0M52 96q48-12 96 0" stroke="#5a3319" stroke-width="2" fill="none"/><path d="M36 74v16M164 74v16" stroke="#f3ece4" stroke-width="5" stroke-linecap="round"/>`],
-  'peshawari-chappal': ['#efe9e2', `<path d="M30 104c10-14 34-14 58-14 34 0 66-12 78 2 8 10 0 24-16 24H46c-12 0-20-4-16-12z" fill="#2c1a10"/>
-    <path d="M92 92c2-26 26-44 44-34 18 8 26 24 22 36z" fill="#6f3f1f"/><path d="m104 88 38-30M122 92 98 68" stroke="#3d2314" stroke-width="9"/><path d="M42 92c-4-20 4-30 14-32l8 30" fill="none" stroke="#6f3f1f" stroke-width="8"/>`],
-  'multani-khussa': ['#fbeceb', `<path d="M34 78c24 0 40 4 62 12 26 8 48 8 56-22 14 14 12 50-18 50H44c-12 0-14-22-10-40z" fill="#a51d49"/>
-    <path d="M34 78c24 0 40 4 62 12l-6 10c-20-8-36-10-56-10z" fill="#d9a21b"/><path d="M34 116h104" stroke="#5a3319" stroke-width="6"/><g fill="#d9a21b"><circle cx="114" cy="104" r="5"/><circle cx="130" cy="98" r="4"/><circle cx="98" cy="106" r="4"/></g>`],
-  'camel-skin-lamp': ['#fdf3d8', `<path d="M76 26h48l22 56H54z" fill="#f0a52b"/><path d="M62 62h76l4 10H58z" fill="#8f1d2c"/><path d="M92 82h16v12c20 6 24 32 4 36H88c-20-4-16-30 4-36z" fill="#c8641c"/>
-    <g fill="#8f1d2c"><circle cx="86" cy="46" r="5"/><circle cx="100" cy="42" r="5"/><circle cx="114" cy="46" r="5"/><circle cx="100" cy="112" r="7"/></g>`],
-  'truck-art-lantern': ['#e4f4ea', `<path d="M84 34a16 16 0 0 1 32 0" fill="none" stroke="#1c1f2b" stroke-width="5"/><path d="M70 50 84 34h32l14 16z" fill="#c4202f"/><path d="M66 50h68v66H66z" fill="#0f8a5f"/>
-    <path d="M76 58h48v50H76z" fill="#ffd84a"/><path d="m100 64 6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#c4202f"/><path d="M60 116h80v12H60z" fill="#1d4fa3"/>`],
-  'glass-bangles': ['#f1eaf3', `<g fill="none" stroke-width="7"><ellipse cx="78" cy="78" rx="34" ry="42" stroke="#a51d49"/><ellipse cx="90" cy="78" rx="34" ry="42" stroke="#d9a21b"/>
-    <ellipse cx="102" cy="78" rx="34" ry="42" stroke="#0f8a5f"/><ellipse cx="114" cy="78" rx="34" ry="42" stroke="#1d4fa3"/><ellipse cx="126" cy="78" rx="34" ry="42" stroke="#a51d49"/></g>`],
+  'al-sadu-cushion': ['#fbeae7', `<rect x="44" y="24" width="112" height="108" rx="14" fill="#a3202c"/><path d="M44 46h112v12H44zm0 52h112v12H44z" fill="#1b1b1b"/>
+    <path d="M44 62h112v32H44z" fill="#fff"/>${at([58, 86, 114, 142], (x) => `<path d="m${x} 64 13 14-13 14-13-14z" fill="#1b1b1b"/><path d="m${x} 71 6 7-6 7-6-7z" fill="#a3202c"/>`)}
+    ${at([54, 70, 86, 102, 118, 134], (x) => `<path d="m${x} 42 6-10 6 10zm0 72 6 10 6-10z" fill="#fff"/>`)}`],
+  'camel-wool-shawl': ['#f5ede0', `<path d="M36 40h128v72H36z" fill="#c69a63"/><path d="M50 40h10v72H50zm90 0h10v72h-10z" fill="#7b5230"/><path d="M66 40h4v72h-4zm64 0h4v72h-4z" fill="#f5ede0"/>
+    <path d="M36 44H24m12 11H24m12 11H24m12 11H24m12 11H24m12 11H24m12 9H24M164 44h12m-12 11h12m-12 11h12m-12 11h12m-12 11h12m-12 11h12m-12 9h12" stroke="#7b5230" stroke-width="3"/>`],
+  'talli-scarf': ['#efeaf5', `<path d="M62 24h34v96H62z" fill="#3b2a5c"/><path d="M96 24h42l-12 108H84z" fill="#553d80"/><path d="M62 106h34v8H62zm24 10h42l-1 9H85z" fill="#dfe3ea"/>
+    <path d="m64 110 5-4 5 4 5-4 5 4 5-4 5 4M88 121l6-4 6 4 6-4 6 4 6-4 6 4" fill="none" stroke="#8d94a3" stroke-width="2"/><path d="M58 20h84v8H58z" fill="#7b5230"/>`],
+  'clay-mabkhara': ['#f8ebe2', `<path d="M66 62h68l-12 32H78z" fill="#b5683c"/><path d="M60 52h80v12H60z" fill="#8f4c28"/><path d="M90 94h20v14H90zM72 108h56l8 22H64z" fill="#b5683c"/>
+    <path d="m84 72 6 8-6 8-6-8zm16 0 6 8-6 8-6-8zm16 0 6 8-6 8-6-8zM92 130v-8a8 8 0 0 1 16 0v8z" fill="#5f2f17"/><path d="M88 46c-10-12 8-16 0-30m22 30c-10-12 8-16 0-30" fill="none" stroke="#b9b3ad" stroke-width="4" stroke-linecap="round"/>`],
+  'finjan-set': ['#e3f1ee', at([[34, 96], [78, 96], [122, 96], [56, 56], [100, 56], [78, 16]], ([x, y]) => (
+    `<path d="M${x} ${y}h44l-8 36H${x + 8}z" fill="#fff"/><path d="M${x} ${y}h44l-2 8H${x + 2}z" fill="#c9972f"/>
+    <circle cx="${x + 22}" cy="${y + 21}" r="6" fill="#0f5a49"/>`))],
+  'khoos-basket': ['#f3f2df', `<path d="M68 64c0-52 64-52 64 0" fill="none" stroke="#a87f35" stroke-width="7"/><path d="M46 60h108l-14 72H60z" fill="#d6b160"/><path d="M50 78h100l-3 14H53zm6 30h88l-3 12H59z" fill="#a3202c"/>
+    <path d="m54 92 8-14 8 14 8-14 8 14 8-14 8 14 8-14 8 14 8-14 8 14 8-14" fill="none" stroke="#f3f2df" stroke-width="3"/><path d="M42 56h116v10H42z" fill="#a87f35"/>`],
+  'surood-mat': ['#f3f2df', `<circle cx="100" cy="78" r="60" fill="#d6b160"/><circle cx="100" cy="78" r="49" fill="none" stroke="#a3202c" stroke-width="7"/><circle cx="100" cy="78" r="35" fill="none" stroke="#0f5a49" stroke-width="6"/>
+    <circle cx="100" cy="78" r="22" fill="none" stroke="#a3202c" stroke-width="5" stroke-dasharray="8 6"/><circle cx="100" cy="78" r="8" fill="#a87f35"/>`],
+  'wooden-dhow': ['#e2eff6', `<path d="M96 18h6v84h-6z" fill="#5a3319"/><path d="M104 22c34 16 46 42 44 68h-44z" fill="#fff"/><path d="M92 40v50H56c6-22 18-38 36-50z" fill="#f3e6cf"/><path d="M28 92c30 10 104 10 146-8-6 26-20 40-40 40H68c-20 0-34-12-40-32z" fill="#8a5229"/>
+    <path d="M36 106c34 8 92 8 130-4l-4 8c-36 10-86 10-122 4z" fill="#c98d52"/><path d="M20 134q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#3d87ab" stroke-width="4"/>`],
+  'mandoos-chest': ['#f4e9df', `<path d="M40 72h120v52H40z" fill="#6b2f1b"/><path d="M46 38h108l6 34H40z" fill="#8a4226"/><path d="M48 124h14v10H48zm90 0h14v10h-14z" fill="#4a1f11"/>
+    <g fill="#e0b23f">${at([52, 68, 84, 116, 132, 148], (x) => `<circle cx="${x}" cy="82" r="3.5"/><circle cx="${x}" cy="114" r="3.5"/><circle cx="${x}" cy="54" r="3.5"/>`)}<path d="M90 64h20v26H90z"/></g><circle cx="100" cy="77" r="4" fill="#4a1f11"/>`],
+  'leather-naal': ['#f4e9df', `${at([44, 108], (x) => `<path d="M${x} 58c0-44 48-44 48 0 0 24-8 34-6 54 2 26-38 26-36 0 2-20-6-30-6-54z" fill="#5a3319"/><path d="M${x + 5} 58c0-36 38-36 38 0 0 24-8 34-6 54 0 18-26 18-26 0 2-20-6-30-6-54z" fill="#b87a44"/><path d="M${x - 2} 62c14-20 38-20 52 0v16c-14-16-38-16-52 0z" fill="#2f190c"/><path d="M${x + 24} 30v24" stroke="#2f190c" stroke-width="6"/>`)}`],
+  'brass-dallah': ['#fdf3d8', `<path d="M96 14h8v12h-8z" fill="#a9771b"/><path d="M78 42c4-20 40-20 44 0z" fill="#d9a21b"/><path d="M80 42h40l-6 24c20 12 26 34 18 62H68c-8-28-2-50 18-62z" fill="#e0b23f"/><path d="M74 66 34 46c-4 14 10 34 36 44z" fill="#d9a21b"/>
+    <path d="M118 50c44-8 44 58 14 64" fill="none" stroke="#a9771b" stroke-width="8"/><path d="M84 62h32v7H84zM66 122h68v10H66z" fill="#a9771b"/><path d="m100 82 11 13-11 13-11-13z" fill="#0f5a49"/>`],
+  'pearl-bracelet': ['#e6eef3', `<g fill="#fff" stroke="#a9bac6" stroke-width="2">${at([...Array(16).keys()], (i) => `<circle cx="${(100 + 54 * Math.cos(i * Math.PI / 8)).toFixed(1)}" cy="${(80 + 46 * Math.sin(i * Math.PI / 8)).toFixed(1)}" r="10"/>`)}</g>
+    <path d="M90 24h20v18H90z" fill="#8d9aa6"/><path d="M96 29h8v8h-8z" fill="#e6eef3"/>`],
 };
 
 export function drawingOf(id) {

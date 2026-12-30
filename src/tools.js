@@ -3,22 +3,22 @@
 
 import { CATEGORIES, searchProducts } from './products.js';
 
-// Some models write a number as text, such as "5000", and their provider refuses the call when the schema allows
+// Some models write a number as text, such as "300", and their provider refuses the call when the schema allows
 // numbers alone. The schema therefore takes both, and `readNumber` turns the text into a number.
-const rupees = (description) => ({ type: ['number', 'string'], description });
+const dirhams = (description) => ({ type: ['number', 'string'], description });
 
 const DEFINITIONS = [
   {
     name: 'search_products',
     description: 'Search the shop. Every argument is optional, and with none it lists the whole catalog. '
-      + 'Prices are in Pakistani rupees, and a product with a stock of 0 is sold out.',
+      + 'Prices are in UAE dirhams (AED), and a product with a stock of 0 is sold out.',
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'A few key words in English or Roman Urdu, such as "warm shawl".' },
+        query: { type: 'string', description: 'A few key words in English or Arabic, such as "coffee pot".' },
         category: { type: 'string', enum: CATEGORIES },
-        minPrice: rupees('The lowest price in rupees, digits only, such as 1000.'),
-        maxPrice: rupees('The highest price in rupees, digits only, such as 5000.'),
+        minPrice: dirhams('The lowest price in dirhams, digits only, such as 100.'),
+        maxPrice: dirhams('The highest price in dirhams, digits only, such as 300.'),
       },
     },
     annotations: { readOnlyHint: true },

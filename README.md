@@ -1,12 +1,14 @@
-# Dastkari: a shop whose AI assistant fills the real cart
+# Hirfa: a shop whose AI assistant fills the real cart
 
-Dastkari is a demo shop of Pakistani handicrafts built with [AI Connect](https://github.com/tensorpass/aiconnect). A shopper asks for "a gift for my mother under Rs 5,000", in English, Urdu or Roman Urdu. The assistant searches the catalog, shows matching products with working buttons, and adds one to the cart once the shopper approves.
+Hirfa is a demo shop of Emirati handicrafts built with [AI Connect](https://github.com/tensorpass/aiconnect). A shopper asks for "a gift for my mother under AED 300", in English or Arabic. The assistant searches the catalog, shows matching products with working buttons, and adds one to the cart once the shopper approves.
 
 It is a static site with no server, no build step and no provider key.
 
-**Live demo:** https://hammadrazacodes.github.io/dastkari-ai-shop/
+**Live demo:** https://hammadrazacodes.github.io/hirfa-ai-shop/
 
-![The assistant answers a Roman Urdu question with two shawls and asks before it adds one to the cart](docs/assistant.png)
+![The assistant shows a dallah and asks before it adds it to the cart](docs/assistant.png)
+
+*The screenshot uses a scripted answer. The shop, the search, the approval card and the cart are the real ones.*
 
 ## Run it
 
@@ -23,7 +25,7 @@ The site key in `index.html` is public and works on this shop's domain and on lo
 
 | File | What it does |
 | --- | --- |
-| `src/products.js` | The catalog and its search, which also knows Roman Urdu words such as *chadar* and *garam* |
+| `src/products.js` | The catalog and its search, which also knows Arabic words such as *دلة* |
 | `src/cart.js` | One cart with stock limits, saved in the browser |
 | `src/tools.js` | The four tools the assistant may call, with every argument checked |
 | `src/app.js` | Draws the page and connects the chat to the tools |

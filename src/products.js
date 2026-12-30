@@ -1,52 +1,53 @@
 // The shop's catalog. The page's grid and the assistant's tools both read it, so they never disagree.
-// `keywords` holds the words shoppers use that the name lacks, including Roman Urdu.
+// `keywords` holds the words shoppers use that the name lacks, in English and Arabic.
 
 export const PRODUCTS = [
-  { id: 'ajrak-shawl', name: 'Ajrak shawl', category: 'textiles', price: 3200, stock: 8, origin: 'Sindh',
-    description: 'Block printed cotton in indigo and madder red.',
-    keywords: ['chadar', 'dupatta', 'scarf', 'cotton', 'gift'] },
-  { id: 'swati-wool-shawl', name: 'Swati wool shawl', category: 'textiles', price: 6800, stock: 4, origin: 'Swat',
-    description: 'Handwoven wool with a patterned border, for cold evenings.',
-    keywords: ['chadar', 'garam', 'warm', 'winter', 'sardi', 'gift'] },
-  { id: 'sindhi-topi', name: 'Sindhi topi', category: 'textiles', price: 1400, stock: 15, origin: 'Sindh',
-    description: 'Embroidered cap with small mirrors around the band.',
-    keywords: ['cap', 'hat', 'mirror', 'gift'] },
-  { id: 'blue-pottery-vase', name: 'Blue pottery vase', category: 'pottery', price: 2900, stock: 6, origin: 'Multan',
-    description: 'Glazed vase painted with cobalt flowers.',
-    keywords: ['guldan', 'kashi', 'flowers', 'home', 'ghar', 'gift'] },
-  { id: 'blue-pottery-bowl', name: 'Blue pottery bowl', category: 'pottery', price: 1800, stock: 9, origin: 'Multan',
-    description: 'Serving bowl with a painted rim.',
-    keywords: ['piyala', 'kashi', 'kitchen', 'dish', 'home', 'ghar'] },
-  { id: 'carved-box', name: 'Carved sheesham box', category: 'woodwork', price: 4200, stock: 5, origin: 'Chiniot',
-    description: 'Keepsake box in sheesham wood with a carved lid.',
-    keywords: ['dabba', 'lakri', 'wooden', 'jewellery', 'storage', 'gift'] },
-  { id: 'walnut-tray', name: 'Walnut serving tray', category: 'woodwork', price: 5200, stock: 0, origin: 'Swat',
-    description: 'Solid walnut tray with carved handles.',
-    keywords: ['lakri', 'wooden', 'tea', 'chai', 'kitchen', 'home'] },
-  { id: 'peshawari-chappal', name: 'Peshawari chappal', category: 'leather', price: 5500, stock: 7, origin: 'Peshawar',
-    description: 'Leather sandals with a stitched double sole.',
-    keywords: ['shoes', 'jootay', 'sandals', 'men', 'eid'] },
-  { id: 'multani-khussa', name: 'Multani khussa', category: 'leather', price: 3900, stock: 10, origin: 'Multan',
-    description: 'Soft leather shoes with gold thread embroidery.',
-    keywords: ['shoes', 'jootay', 'jutti', 'women', 'shaadi', 'wedding', 'eid'] },
-  { id: 'camel-skin-lamp', name: 'Camel skin lamp', category: 'home', price: 7500, stock: 3, origin: 'Multan',
-    description: 'Hand painted lamp that throws a warm patterned light.',
-    keywords: ['naqashi', 'light', 'roshni', 'decor', 'ghar', 'gift'] },
-  { id: 'truck-art-lantern', name: 'Truck art lantern', category: 'home', price: 2400, stock: 12, origin: 'Rawalpindi',
-    description: 'Metal lantern painted in bright truck art colours.',
-    keywords: ['light', 'roshni', 'colourful', 'decor', 'ghar', 'gift'] },
-  { id: 'glass-bangles', name: 'Glass bangles, set of 12', category: 'jewellery', price: 650, stock: 30,
-    origin: 'Hyderabad', description: 'A dozen glass bangles in mixed colours.',
-    keywords: ['churiyan', 'choori', 'women', 'eid', 'shaadi', 'wedding', 'gift'] },
+  { id: 'al-sadu-cushion', name: 'Al Sadu cushion', category: 'textiles', price: 180, stock: 8, origin: 'Al Ain',
+    description: 'Handwoven cushion in red, black and white Sadu patterns.',
+    keywords: ['sadu', 'weaving', 'pillow', 'majlis', 'home', 'gift', 'وسادة', 'سدو', 'هدية'] },
+  { id: 'camel-wool-shawl', name: 'Camel wool shawl', category: 'textiles', price: 320, stock: 4, origin: 'Al Ain',
+    description: 'Soft undyed wool, for cool desert evenings.',
+    keywords: ['warm', 'winter', 'scarf', 'gift', 'شال', 'صوف', 'شتاء', 'هدية'] },
+  { id: 'talli-scarf', name: 'Talli scarf', category: 'textiles', price: 140, stock: 15, origin: 'Sharjah',
+    description: 'Light scarf edged with braided silver talli trim.',
+    keywords: ['shayla', 'women', 'mother', 'embroidery', 'eid', 'gift', 'شيلة', 'وشاح', 'تلي', 'هدية'] },
+  { id: 'clay-mabkhara', name: 'Clay mabkhara', category: 'pottery', price: 95, stock: 6, origin: 'Ras Al Khaimah',
+    description: 'Hand shaped incense burner for bukhoor and oud.',
+    keywords: ['incense', 'burner', 'bukhoor', 'oud', 'home', 'gift', 'مبخرة', 'بخور', 'عود', 'هدية'] },
+  { id: 'finjan-set', name: 'Finjan cups, set of 6', category: 'pottery', price: 75, stock: 9, origin: 'Ras Al Khaimah',
+    description: 'Small glazed cups for Arabic coffee.',
+    keywords: ['coffee', 'cups', 'qahwa', 'gahwa', 'kitchen', 'gift', 'فنجان', 'فناجين', 'قهوة', 'هدية'] },
+  { id: 'khoos-basket', name: 'Khoos palm basket', category: 'palm weaving', price: 110, stock: 12, origin: 'Fujairah',
+    description: 'Basket braided by hand from dyed date palm leaves.',
+    keywords: ['khous', 'storage', 'home', 'gift', 'خوص', 'سلة', 'نخيل', 'هدية'] },
+  { id: 'surood-mat', name: 'Surood palm mat', category: 'palm weaving', price: 85, stock: 0, origin: 'Liwa',
+    description: 'Round woven mat, laid under a shared meal.',
+    keywords: ['khoos', 'khous', 'food', 'dining', 'table', 'kitchen', 'سرود', 'خوص'] },
+  { id: 'wooden-dhow', name: 'Wooden dhow model', category: 'woodwork', price: 450, stock: 5, origin: 'Dubai',
+    description: 'Model of a trading dhow with a cotton sail.',
+    keywords: ['boat', 'ship', 'abra', 'souvenir', 'office', 'decor', 'gift', 'سفينة', 'داو', 'هدية'] },
+  { id: 'mandoos-chest', name: 'Mandoos chest', category: 'woodwork', price: 620, stock: 3, origin: 'Abu Dhabi',
+    description: 'Small keepsake chest with brass studs.',
+    keywords: ['box', 'jewellery', 'storage', 'wedding', 'gift', 'مندوس', 'صندوق', 'هدية'] },
+  { id: 'leather-naal', name: 'Leather naal sandals', category: 'leather', price: 260, stock: 10, origin: 'Dubai',
+    description: 'Classic open sandals with a stitched strap.',
+    keywords: ['shoes', 'men', 'father', 'eid', 'gift', 'نعال', 'صندل', 'هدية'] },
+  { id: 'brass-dallah', name: 'Brass dallah', category: 'home', price: 380, stock: 7, origin: 'Dubai',
+    description: 'Coffee pot with a long curved spout.',
+    keywords: ['coffee', 'pot', 'qahwa', 'gahwa', 'kitchen', 'majlis', 'gift', 'دلة', 'قهوة', 'هدية'] },
+  { id: 'pearl-bracelet', name: 'Pearl bracelet', category: 'jewellery', price: 290, stock: 6, origin: 'Ras Al Khaimah',
+    description: 'A single strand of round pearls with a silver clasp.',
+    keywords: ['women', 'mother', 'wedding', 'eid', 'gift', 'لؤلؤ', 'سوار', 'هدية'] },
 ];
 
 export const CATEGORIES = [...new Set(PRODUCTS.map((product) => product.category))];
 
 export const findProduct = (id) => PRODUCTS.find((product) => product.id === id);
 
-export const formatPrice = (amount) => `Rs ${amount.toLocaleString('en-US')}`;
+export const formatPrice = (amount) => `AED ${amount.toLocaleString('en-US')}`;
 
-const wordsOf = (text) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+// The Arabic article is left off, so "الدلة" finds "دلة".
+const wordsOf = (text) => (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).map((word) => word.replace(/^ال/, ''));
 
 // How many of the query's words the product holds. Words match by their start, so "shawls" finds "shawl".
 function score(product, words) {

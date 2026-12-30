@@ -147,7 +147,7 @@ chat.renderToolResults = searchResultCards;
 
 $('#filters').replaceChildren(...['all', ...CATEGORIES].map((category) => (
   button(category[0].toUpperCase() + category.slice(1), 'filter', category, 'filter'))));
-$('#showcase').replaceChildren(...['blue-pottery-vase', 'truck-art-lantern', 'multani-khussa', 'ajrak-shawl']
+$('#showcase').replaceChildren(...['brass-dallah', 'al-sadu-cushion', 'wooden-dhow', 'khoos-basket']
   .map(drawingOf));
 cart.subscribe(drawCart);
 drawProducts();

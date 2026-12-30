@@ -22,4 +22,4 @@ createServer(async (request, response) => {
   } catch {
     response.writeHead(404).end('Not found');
   }
-}).listen(PORT, '127.0.0.1', () => console.log(`Dastkari on http://localhost:${PORT}`));
+}).listen(PORT, '127.0.0.1', () => console.log(`Hirfa on http://localhost:${PORT}`));

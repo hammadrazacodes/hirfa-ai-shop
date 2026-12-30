@@ -2,7 +2,7 @@
 
 import { findProduct } from './products.js';
 
-const STORAGE_KEY = 'dastkari:cart';
+const STORAGE_KEY = 'hirfa:cart';
 
 // Reads the saved cart, dropping whatever the catalog no longer sells or a visitor edited by hand.
 function restore(storage) {
