@@ -8,8 +8,6 @@ It is a static site with no server, no build step and no provider key.
 
 ![The assistant answers a Roman Urdu question with two shawls and asks before it adds one to the cart](docs/assistant.png)
 
-*The screenshot uses a scripted wallet and a scripted answer. The shop, the search, the approval card and the cart are the real ones.*
-
 ## Run it
 
 You need Node.js 20 or later. There is nothing to install.
@@ -19,7 +17,7 @@ npm start    # http://localhost:4173
 npm test
 ```
 
-To let visitors use free answers and Sign in with TensorPass, create a [site key](https://github.com/tensorpass/aiconnect#the-site-key) for your domain and paste it into `data-site-key` in `index.html`.
+The site key in `index.html` is public and works on this shop's domain and on localhost. To host a copy elsewhere, create your own [site key](https://github.com/tensorpass/aiconnect#the-site-key) and put it in `data-site-key`.
 
 ## How it works
 
